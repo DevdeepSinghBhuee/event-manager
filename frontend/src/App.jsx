@@ -5,10 +5,20 @@ import ProtectedRoute from './routes/ProtectedRoute';
 // Layout
 import Navbar from './components/Navbar';
 
-// Pages
+// Auth Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+
+// Marketplace Pages
+import Marketplace from './pages/Marketplace';
+import VendorPublicProfile from './pages/VendorPublicProfile';
+
+// Vendor Pages
+import VendorDashboard from './pages/VendorDashboard';
+import ServiceForm from './pages/ServiceForm';
+
+// Fallback
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -20,11 +30,13 @@ function App() {
           {/* Redirect root to login */}
           <Route path="/" element={<Navigate to="/login" replace />} />
 
-          {/* Public routes */}
+          {/* ─── Public Routes ─── */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/vendors/:id" element={<VendorPublicProfile />} />
 
-          {/* Protected routes */}
+          {/* ─── Shared Protected Routes ─── */}
           <Route
             path="/profile"
             element={
@@ -34,7 +46,7 @@ function App() {
             }
           />
 
-          {/* Placeholder routes — will be replaced phase by phase */}
+          {/* ─── Customer Routes ─── */}
           <Route
             path="/events"
             element={
@@ -51,19 +63,29 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/marketplace"
-            element={
-              <ProtectedRoute>
-                <div className="p-8 text-xl font-semibold text-gray-700">🏪 Marketplace — Coming in Phase 3</div>
-              </ProtectedRoute>
-            }
-          />
+
+          {/* ─── Vendor Routes ─── */}
           <Route
             path="/vendor/dashboard"
             element={
               <ProtectedRoute>
-                <div className="p-8 text-xl font-semibold text-gray-700">🏪 Vendor Dashboard — Coming in Phase 3</div>
+                <VendorDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/vendor/services/new"
+            element={
+              <ProtectedRoute>
+                <ServiceForm />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/vendor/services/edit/:id"
+            element={
+              <ProtectedRoute>
+                <ServiceForm />
               </ProtectedRoute>
             }
           />
@@ -83,6 +105,8 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          {/* ─── Admin Routes ─── */}
           <Route
             path="/admin/dashboard"
             element={
@@ -92,7 +116,7 @@ function App() {
             }
           />
 
-          {/* Unauthorized */}
+          {/* ─── Unauthorized ─── */}
           <Route
             path="/unauthorized"
             element={
@@ -103,7 +127,7 @@ function App() {
             }
           />
 
-          {/* 404 */}
+          {/* ─── 404 ─── */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AuthProvider>
