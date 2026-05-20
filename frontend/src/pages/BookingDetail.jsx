@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getBookingById, cancelBooking, updateBookingStatus } from '../api/bookingApi';
 import { useAuth } from '../context/AuthContext';
+import ReviewForm from '../components/ReviewForm';
+import StarRating from '../components/StarRating';
 
 const statusConfig = {
   pending: { label: 'Pending', color: 'bg-amber-100 text-amber-700' },
@@ -24,6 +26,7 @@ const BookingDetail = () => {
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
+  const [hasReviewed, setHasReviewed] = useState(false);
 
   useEffect(() => {
     fetchBooking();
@@ -156,7 +159,6 @@ const BookingDetail = () => {
                 const isCurrent = currentStep === index;
                 return (
                   <div key={step.key} className="flex gap-4">
-                    {/* Dot + Line */}
                     <div className="flex flex-col items-center">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
                         isDone
@@ -175,7 +177,6 @@ const BookingDetail = () => {
                         <div className={`w-0.5 h-10 mt-1 ${isDone && currentStep > index ? 'bg-indigo-300' : 'bg-slate-200'}`} />
                       )}
                     </div>
-                    {/* Content */}
                     <div className="pb-8">
                       <div className={`font-semibold text-sm ${isCurrent ? 'text-indigo-600' : isDone ? 'text-slate-800' : 'text-slate-400'}`}>
                         {step.label}
@@ -257,6 +258,31 @@ const BookingDetail = () => {
             ) : null}
           </div>
         </div>
+
+        {/* Review Form — only for customer on completed bookings */}
+        {isCustomer && booking.status === 'completed' && !hasReviewed && (
+          <ReviewForm
+            bookingId={id}
+            vendorName={booking.vendor_name}
+            onSuccess={() => setHasReviewed(true)}
+          />
+        )}
+
+        {/* Review submitted confirmation */}
+        {isCustomer && hasReviewed && (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+            <div className="text-4xl mb-2">🎉</div>
+            <h3 className="font-bold text-emerald-700">Review Submitted!</h3>
+            <p className="text-emerald-600 text-sm mt-1">Thank you for your feedback</p>
+            <button
+              onClick={() => navigate('/reviews/my')}
+              className="mt-3 text-indigo-600 text-sm font-medium hover:underline"
+            >
+              View My Reviews →
+            </button>
+          </div>
+        )}
+
       </div>
     </div>
   );
