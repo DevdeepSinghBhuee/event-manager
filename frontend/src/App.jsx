@@ -30,6 +30,10 @@ import CustomerBookings from './pages/CustomerBookings';
 import BookingForm from './pages/BookingForm';
 import BookingDetail from './pages/BookingDetail';
 
+// Payment Pages
+import PaymentPage from './pages/PaymentPage';
+import PaymentHistory from './pages/PaymentHistory';
+
 // Fallback
 import NotFound from './pages/NotFound';
 
@@ -59,6 +63,8 @@ function App() {
           <Route path="/bookings" element={<ProtectedRoute><CustomerBookings /></ProtectedRoute>} />
           <Route path="/bookings/new" element={<ProtectedRoute><BookingForm /></ProtectedRoute>} />
           <Route path="/bookings/:id" element={<ProtectedRoute><BookingDetail /></ProtectedRoute>} />
+          <Route path="/payments/new" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
+          <Route path="/payments/history" element={<ProtectedRoute><PaymentHistory /></ProtectedRoute>} />
 
           {/* ─── Vendor Routes ─── */}
           <Route path="/vendor/dashboard" element={<ProtectedRoute><VendorDashboard /></ProtectedRoute>} />
