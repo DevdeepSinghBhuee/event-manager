@@ -14,9 +14,12 @@ export const getAllVendors = async (params = {}) => {
 export const getVendorById = async (id) => {
   const response = await axiosInstance.get(`/vendors/${id}`);
   const data = response.data;
-  // Backend returns { profile, services } — normalize it
+  const profile = data.vendor || data.profile || data;
   return {
-    vendor: data.vendor || data.profile || data,
+    vendor: {
+      ...profile,
+      id: profile.user_id || profile.id, // normalize so vendor.id is always the user ID
+    },
     services: data.services || [],
   };
 };

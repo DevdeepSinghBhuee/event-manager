@@ -186,7 +186,7 @@ const VendorPublicProfile = () => {
 
                   {user?.role === 'customer' && (
                     <button
-                     onClick={() => alert('Booking coming in Phase 5! 🚀')}
+                     onClick={() => navigate(`/bookings/new?serviceId=${service.id}&vendorId=${vendor.user_id || vendor.id}`)}
                      className="mt-4 w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-2.5 rounded-xl font-semibold text-sm hover:from-indigo-700 hover:to-violet-700 transition-all shadow-sm"
                     >
                      Book This Service
