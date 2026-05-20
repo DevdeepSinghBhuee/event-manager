@@ -13,10 +13,10 @@ export const getAllVendors = async (params = {}) => {
 
 export const getVendorById = async (id) => {
   const response = await axiosInstance.get(`/vendors/${id}`);
-  // Backend might return flat object, normalize it
   const data = response.data;
+  // Backend returns { profile, services } — normalize it
   return {
-    vendor: data.vendor || data,
+    vendor: data.vendor || data.profile || data,
     services: data.services || [],
   };
 };

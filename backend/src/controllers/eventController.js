@@ -213,7 +213,7 @@ const getMyInvitations = async (req, res) => {
     const invitations = await invitationModel.findInvitationsByVendor(vendor_id);
     res.status(200).json({ invitations });
   } catch (error) {
-    console.error('getMyInvitations error:', error);
+    console.error('getMyInvitations error:', error.message); // ← already there
     res.status(500).json({ message: 'Server error' });
   }
 };
