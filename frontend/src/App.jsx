@@ -34,6 +34,8 @@ import BookingDetail from './pages/BookingDetail';
 import PaymentPage from './pages/PaymentPage';
 import PaymentHistory from './pages/PaymentHistory';
 
+// Review Pages
+import MyReviews from './pages/MyReviews';
 // Fallback
 import NotFound from './pages/NotFound';
 
@@ -54,6 +56,7 @@ function App() {
 
           {/* ─── Shared Protected ─── */}
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/reviews/my" element={<ProtectedRoute><MyReviews /></ProtectedRoute>} />
 
           {/* ─── Customer Routes ─── */}
           <Route path="/events" element={<ProtectedRoute><EventsDashboard /></ProtectedRoute>} />
