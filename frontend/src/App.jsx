@@ -18,11 +18,17 @@ import VendorPublicProfile from './pages/VendorPublicProfile';
 import VendorDashboard from './pages/VendorDashboard';
 import ServiceForm from './pages/ServiceForm';
 import VendorInvitations from './pages/VendorInvitations';
+import VendorBookings from './pages/VendorBookings';
 
 // Event Pages
 import EventsDashboard from './pages/EventsDashboard';
 import EventForm from './pages/EventForm';
 import EventDetail from './pages/EventDetail';
+
+// Booking Pages
+import CustomerBookings from './pages/CustomerBookings';
+import BookingForm from './pages/BookingForm';
+import BookingDetail from './pages/BookingDetail';
 
 // Fallback
 import NotFound from './pages/NotFound';
@@ -50,28 +56,16 @@ function App() {
           <Route path="/events/new" element={<ProtectedRoute><EventForm /></ProtectedRoute>} />
           <Route path="/events/:id" element={<ProtectedRoute><EventDetail /></ProtectedRoute>} />
           <Route path="/events/:id/edit" element={<ProtectedRoute><EventForm /></ProtectedRoute>} />
-          <Route
-            path="/bookings"
-            element={
-              <ProtectedRoute>
-                <div className="p-8 text-xl font-semibold text-gray-700">📋 Bookings — Coming in Phase 5</div>
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/bookings" element={<ProtectedRoute><CustomerBookings /></ProtectedRoute>} />
+          <Route path="/bookings/new" element={<ProtectedRoute><BookingForm /></ProtectedRoute>} />
+          <Route path="/bookings/:id" element={<ProtectedRoute><BookingDetail /></ProtectedRoute>} />
 
           {/* ─── Vendor Routes ─── */}
           <Route path="/vendor/dashboard" element={<ProtectedRoute><VendorDashboard /></ProtectedRoute>} />
           <Route path="/vendor/services/new" element={<ProtectedRoute><ServiceForm /></ProtectedRoute>} />
           <Route path="/vendor/services/edit/:id" element={<ProtectedRoute><ServiceForm /></ProtectedRoute>} />
           <Route path="/vendor/invitations" element={<ProtectedRoute><VendorInvitations /></ProtectedRoute>} />
-          <Route
-            path="/vendor/bookings"
-            element={
-              <ProtectedRoute>
-                <div className="p-8 text-xl font-semibold text-gray-700">📋 Vendor Bookings — Coming in Phase 5</div>
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/vendor/bookings" element={<ProtectedRoute><VendorBookings /></ProtectedRoute>} />
 
           {/* ─── Admin Routes ─── */}
           <Route
@@ -102,4 +96,4 @@ function App() {
   );
 }
 
-export default App;   
+export default App;
