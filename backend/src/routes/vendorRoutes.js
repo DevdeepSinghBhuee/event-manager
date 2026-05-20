@@ -6,14 +6,16 @@ const { getMyInvitations, respondToInvitation } = require('../controllers/eventC
 
 // Public: Browse the marketplace
 router.get('/', vendorController.getAllVendors);
-router.get('/:id', vendorController.getVendorDetails);
+
+// Vendor invitation routes — MUST be before /:id
+router.get('/invitations', authenticateToken, authorizeRole('vendor'), getMyInvitations);
+router.put('/invitations/:id', authenticateToken, authorizeRole('vendor'), respondToInvitation);
 
 // Protected: Only vendors
 router.post('/profile', authenticateToken, authorizeRole('vendor'), vendorController.updateProfile);
 router.post('/services', authenticateToken, authorizeRole('vendor'), vendorController.addService);
 
-// Vendor invitation routes
-router.get('/invitations', authenticateToken, authorizeRole('vendor'), getMyInvitations);
-router.put('/invitations/:id', authenticateToken, authorizeRole('vendor'), respondToInvitation);
+// Public: single vendor — MUST be last
+router.get('/:id', vendorController.getVendorDetails);
 
 module.exports = router;

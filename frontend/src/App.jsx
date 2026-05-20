@@ -17,6 +17,12 @@ import VendorPublicProfile from './pages/VendorPublicProfile';
 // Vendor Pages
 import VendorDashboard from './pages/VendorDashboard';
 import ServiceForm from './pages/ServiceForm';
+import VendorInvitations from './pages/VendorInvitations';
+
+// Event Pages
+import EventsDashboard from './pages/EventsDashboard';
+import EventForm from './pages/EventForm';
+import EventDetail from './pages/EventDetail';
 
 // Fallback
 import NotFound from './pages/NotFound';
@@ -36,25 +42,14 @@ function App() {
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/vendors/:id" element={<VendorPublicProfile />} />
 
-          {/* ─── Shared Protected Routes ─── */}
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
+          {/* ─── Shared Protected ─── */}
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
           {/* ─── Customer Routes ─── */}
-          <Route
-            path="/events"
-            element={
-              <ProtectedRoute>
-                <div className="p-8 text-xl font-semibold text-gray-700">📅 Events — Coming in Phase 4</div>
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/events" element={<ProtectedRoute><EventsDashboard /></ProtectedRoute>} />
+          <Route path="/events/new" element={<ProtectedRoute><EventForm /></ProtectedRoute>} />
+          <Route path="/events/:id" element={<ProtectedRoute><EventDetail /></ProtectedRoute>} />
+          <Route path="/events/:id/edit" element={<ProtectedRoute><EventForm /></ProtectedRoute>} />
           <Route
             path="/bookings"
             element={
@@ -65,43 +60,15 @@ function App() {
           />
 
           {/* ─── Vendor Routes ─── */}
-          <Route
-            path="/vendor/dashboard"
-            element={
-              <ProtectedRoute>
-                <VendorDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/vendor/services/new"
-            element={
-              <ProtectedRoute>
-                <ServiceForm />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/vendor/services/edit/:id"
-            element={
-              <ProtectedRoute>
-                <ServiceForm />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/vendor/dashboard" element={<ProtectedRoute><VendorDashboard /></ProtectedRoute>} />
+          <Route path="/vendor/services/new" element={<ProtectedRoute><ServiceForm /></ProtectedRoute>} />
+          <Route path="/vendor/services/edit/:id" element={<ProtectedRoute><ServiceForm /></ProtectedRoute>} />
+          <Route path="/vendor/invitations" element={<ProtectedRoute><VendorInvitations /></ProtectedRoute>} />
           <Route
             path="/vendor/bookings"
             element={
               <ProtectedRoute>
                 <div className="p-8 text-xl font-semibold text-gray-700">📋 Vendor Bookings — Coming in Phase 5</div>
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/vendor/invitations"
-            element={
-              <ProtectedRoute>
-                <div className="p-8 text-xl font-semibold text-gray-700">💌 Invitations — Coming in Phase 4</div>
               </ProtectedRoute>
             }
           />
@@ -135,4 +102,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;   
