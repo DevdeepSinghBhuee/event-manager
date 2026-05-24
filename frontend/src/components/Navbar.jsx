@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import NotificationBell from './NotificationBell';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -75,6 +76,9 @@ const Navbar = () => {
               {user.role === 'admin' && (
                 navLink('/admin/dashboard', 'Admin Panel')
               )}
+              
+              {/* Notification Bell */}
+               <NotificationBell />
 
               {/* Profile dropdown area */}
               <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
