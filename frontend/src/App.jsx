@@ -43,6 +43,7 @@ import AllNotifications from './pages/AllNotifications';
 
 // Fallback
 import NotFound from './pages/NotFound';
+import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
   return (
@@ -88,7 +89,7 @@ function App() {
               path="/admin/dashboard"
               element={
                 <ProtectedRoute>
-                  <div className="p-8 text-xl font-semibold text-gray-700">🛡️ Admin Panel — Coming in Phase 9</div>
+                  <AdminDashboard />
                 </ProtectedRoute>
               }
             />
