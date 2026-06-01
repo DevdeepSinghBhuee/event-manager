@@ -11,6 +11,8 @@ const seed = async () => {
     // ─────────────────────────────────────────
     console.log('🧹 Cleaning existing data...');
     await db.query(`DELETE FROM payments`);
+    await db.query(`DELETE FROM reviews`);
+    await db.query(`DELETE FROM notifications`);
     await db.query(`DELETE FROM bookings`);
     await db.query(`DELETE FROM event_invitations`);
     await db.query(`DELETE FROM events`);
@@ -46,49 +48,124 @@ const seed = async () => {
     const admin = adminResult.rows[0];
 
     // ─────────────────────────────────────────
-    // VENDOR PROFILE
+    // VENDOR PROFILES & SERVICES
     // ─────────────────────────────────────────
-    console.log('🏪 Creating vendor profile...');
+    console.log('🏪 Creating vendor profiles and services...');
+
+    // Bob Vendor (original)
     await db.query(
       `INSERT INTO vendor_profiles (user_id, bio, category, location)
        VALUES ($1, $2, $3, $4)`,
-      [
-        vendor.id,
-        'Professional photographer with 10 years of experience',
-        'photography',
-        'Delhi',
-      ]
+      [vendor.id, 'Professional photographer with 10 years of experience', 'photography', 'Delhi']
     );
 
-    // ─────────────────────────────────────────
-    // SERVICES
-    // ─────────────────────────────────────────
-    console.log('🛠️  Creating services...');
     const service1Result = await db.query(
       `INSERT INTO services (vendor_id, title, description, price, category)
        VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-      [
-        vendor.id,
-        'Wedding Photography',
-        'Full day wedding photography with edited photos delivered within 2 weeks',
-        25000,
-        'photography',
-      ]
+      [vendor.id, 'Wedding Photography', 'Full day wedding photography with edited photos delivered within 2 weeks', 25000, 'photography']
     );
     const service1 = service1Result.rows[0];
 
     const service2Result = await db.query(
       `INSERT INTO services (vendor_id, title, description, price, category)
        VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-      [
-        vendor.id,
-        'Birthday Party Photography',
-        '4 hour photography session for birthday parties',
-        8000,
-        'photography',
-      ]
+      [vendor.id, 'Birthday Party Photography', '4 hour photography session for birthday parties', 8000, 'photography']
     );
     const service2 = service2Result.rows[0];
+
+    // Extra vendors
+    const extraVendors = [
+      {
+        user: ['Priya Sharma', 'priya@test.com', hashedPassword, 'vendor'],
+        profile: ['Award-winning wedding photographer with 8 years of experience capturing timeless moments', 'photography', 'Mumbai'],
+        services: [
+          ['Full Day Wedding Photography', 'Unlimited shots, 300+ edited photos, drone coverage included', 35000, 'photography'],
+          ['Pre-Wedding Shoot', '3-hour outdoor shoot at a location of your choice', 12000, 'photography'],
+        ],
+      },
+      {
+        user: ['Rajesh Caterers', 'rajesh@test.com', hashedPassword, 'vendor'],
+        profile: ['Specializing in traditional Indian cuisine and fusion menus for weddings and corporate events', 'catering', 'Delhi'],
+        services: [
+          ['Wedding Buffet Package', 'Multi-cuisine buffet for 200+ guests with live counters', 150000, 'catering'],
+          ['Birthday Party Catering', 'Finger foods, main course and desserts for up to 50 guests', 25000, 'catering'],
+        ],
+      },
+      {
+        user: ['Gourmet Bites', 'gourmet@test.com', hashedPassword, 'vendor'],
+        profile: ['Premium catering with multicuisine options, live stations and professional service staff', 'catering', 'Bangalore'],
+        services: [
+          ['Premium Corporate Catering', 'Continental and Indian spread for corporate events up to 100 pax', 45000, 'catering'],
+          ['House Party Package', 'Casual buffet setup with dessert counter for 30–80 guests', 18000, 'catering'],
+        ],
+      },
+      {
+        user: ['Melody Masters', 'melody@test.com', hashedPassword, 'vendor'],
+        profile: ['Live band and DJ services for all occasions — from intimate gatherings to grand celebrations', 'music', 'Bangalore'],
+        services: [
+          ['Live Band Performance', '4-hour live performance with a 6-piece band, all genres', 45000, 'music'],
+          ['Acoustic Evening Setup', '2-hour acoustic duo for intimate dinners and private parties', 15000, 'music'],
+        ],
+      },
+      {
+        user: ['Neon Lights DJ', 'neon@test.com', hashedPassword, 'vendor'],
+        profile: ['Top DJ with 12 years of experience in Bollywood, EDM and fusion sets', 'music', 'Delhi'],
+        services: [
+          ['DJ Night Package', '6-hour DJ set with premium sound system and LED lighting rig', 30000, 'music'],
+          ['Sangeet Night DJ', 'Curated Bollywood and Punjabi playlist for your sangeet ceremony', 20000, 'music'],
+        ],
+      },
+      {
+        user: ['Dream Decorators', 'dream@test.com', hashedPassword, 'vendor'],
+        profile: ['Transforming venues into breathtaking spaces with floral arrangements and lighting design', 'decoration', 'Hyderabad'],
+        services: [
+          ['Wedding Stage Decoration', 'Floral mandap, stage backdrop, and full aisle decoration', 60000, 'decoration'],
+          ['Balloon & Floral Package', 'Balloon arches, table centerpieces and photo booth setup', 15000, 'decoration'],
+        ],
+      },
+      {
+        user: ['Floral Fantasy', 'floral@test.com', hashedPassword, 'vendor'],
+        profile: ['Exotic floral decorations and centerpieces sourced fresh daily for your special event', 'decoration', 'Mumbai'],
+        services: [
+          ['Full Venue Floral Decor', 'Head table, entrance, and guest table floral arrangements', 40000, 'decoration'],
+          ['Bridal Bouquet & Accessories', 'Custom bridal bouquet, boutonniere and floral hair accessories', 8000, 'decoration'],
+        ],
+      },
+      {
+        user: ['Royal Palace Venue', 'royal@test.com', hashedPassword, 'vendor'],
+        profile: ['5-star banquet hall with capacity for 2000 guests, featuring state-of-the-art amenities', 'venue', 'Chennai'],
+        services: [
+          ['Grand Banquet Hall (Full Day)', '5000 sq ft hall with AV setup, parking, and commercial kitchen access', 250000, 'venue'],
+          ['Outdoor Lawn (Evening Slot)', 'Lush garden venue for up to 500 guests with ambient lighting', 100000, 'venue'],
+        ],
+      },
+      {
+        user: ['Cinepix Studios', 'cinepix@test.com', hashedPassword, 'vendor'],
+        profile: ['Cinematic wedding films and event videography with drone footage and 4K production', 'videography', 'Pune'],
+        services: [
+          ['Cinematic Wedding Film', 'Full day 4K coverage, drone shots, same-day highlight reel', 40000, 'videography'],
+          ['Event Highlight Video', '2-minute highlight reel with professional colour grading', 10000, 'videography'],
+        ],
+      },
+    ];
+
+    for (const v of extraVendors) {
+      const uRes = await db.query(
+        `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING *`,
+        v.user
+      );
+      const uid = uRes.rows[0].id;
+      await db.query(
+        `INSERT INTO vendor_profiles (user_id, bio, category, location) VALUES ($1, $2, $3, $4)`,
+        [uid, ...v.profile]
+      );
+      for (const svc of v.services) {
+        await db.query(
+          `INSERT INTO services (vendor_id, title, description, price, category) VALUES ($1, $2, $3, $4, $5)`,
+          [uid, ...svc]
+        );
+      }
+    }
 
     // ─────────────────────────────────────────
     // EVENTS

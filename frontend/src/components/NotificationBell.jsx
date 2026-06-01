@@ -15,7 +15,6 @@ const NotificationBell = () => {
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -40,7 +39,8 @@ const NotificationBell = () => {
       {/* Bell Button */}
       <button
         onClick={() => setOpen(!open)}
-        className="relative w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition"
+        className="relative w-9 h-9 rounded-xl flex items-center justify-center transition"
+        style={{ color: '#94a3b8' }}
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -56,13 +56,19 @@ const NotificationBell = () => {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 top-11 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 z-50 overflow-hidden">
+        <div className="absolute right-0 top-11 w-80 rounded-2xl shadow-2xl z-50 overflow-hidden"
+          style={{ background: '#111118', border: '1px solid rgba(255,255,255,0.08)' }}
+        >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+          <div className="flex items-center justify-between px-4 py-3"
+            style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+          >
             <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-800 text-sm">Notifications</span>
+              <span className="font-bold text-white text-sm">Notifications</span>
               {unreadCount > 0 && (
-                <span className="bg-red-100 text-red-600 text-xs font-semibold px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                  style={{ background: 'rgba(239,68,68,0.15)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}
+                >
                   {unreadCount} new
                 </span>
               )}
@@ -70,7 +76,8 @@ const NotificationBell = () => {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-xs text-indigo-600 font-medium hover:underline"
+                className="text-xs font-medium transition"
+                style={{ color: '#a5b4fc' }}
               >
                 Mark all read
               </button>
@@ -89,21 +96,25 @@ const NotificationBell = () => {
                 <div
                   key={notif.id}
                   onClick={() => handleNotificationClick(notif)}
-                  className={`flex items-start gap-3 px-4 py-3 cursor-pointer hover:bg-slate-50 transition border-b border-slate-50 last:border-0 ${
-                    !notif.is_read ? 'bg-indigo-50/50' : ''
-                  }`}
+                  className="flex items-start gap-3 px-4 py-3 cursor-pointer transition"
+                  style={{
+                    background: !notif.is_read ? 'rgba(99,102,241,0.06)' : 'transparent',
+                    borderBottom: '1px solid rgba(255,255,255,0.04)',
+                  }}
                 >
                   {/* Icon */}
-                  <div className="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center flex-shrink-0 shadow-sm text-sm">
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm"
+                    style={{ background: '#1a1a24', border: '1px solid rgba(255,255,255,0.06)' }}
+                  >
                     {typeIcons[notif.type] || typeIcons.default}
                   </div>
 
                   {/* Content */}
                   <div className="flex-1 min-w-0">
-                    <p className={`text-sm leading-snug ${!notif.is_read ? 'font-semibold text-slate-800' : 'text-slate-600'}`}>
+                    <p className={`text-sm leading-snug ${!notif.is_read ? 'font-semibold text-white' : 'text-slate-400'}`}>
                       {notif.message}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       {new Date(notif.created_at).toLocaleDateString('en-IN', {
                         month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
                       })}
@@ -112,7 +123,7 @@ const NotificationBell = () => {
 
                   {/* Unread dot */}
                   {!notif.is_read && (
-                    <div className="w-2 h-2 bg-indigo-500 rounded-full flex-shrink-0 mt-1.5" />
+                    <div className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5" style={{ background: '#6366f1' }} />
                   )}
                 </div>
               ))
@@ -120,10 +131,11 @@ const NotificationBell = () => {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-slate-100 px-4 py-2.5">
+          <div className="px-4 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
             <button
               onClick={() => { navigate('/notifications'); setOpen(false); }}
-              className="w-full text-center text-sm text-indigo-600 font-semibold hover:text-indigo-700 transition"
+              className="w-full text-center text-sm font-semibold transition"
+              style={{ color: '#a5b4fc' }}
             >
               View All Notifications →
             </button>

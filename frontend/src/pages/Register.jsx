@@ -34,44 +34,51 @@ const Register = () => {
   };
 
   const roles = [
-    {
-      value: 'customer',
-      icon: '🎉',
-      title: 'Customer',
-      desc: 'Plan events & hire vendors',
-      color: 'indigo',
-    },
-    {
-      value: 'vendor',
-      icon: '🏪',
-      title: 'Vendor',
-      desc: 'Offer services & grow business',
-      color: 'violet',
-    },
+    { value: 'customer', icon: '🎉', title: 'Customer', desc: 'Plan events & hire vendors' },
+    { value: 'vendor', icon: '🏪', title: 'Vendor', desc: 'Offer services & grow business' },
   ];
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex" style={{ background: '#0a0a0f' }}>
       {/* Left Panel */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 flex-col justify-between p-12 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-10 right-10 w-72 h-72 rounded-full bg-white/5 blur-3xl" />
-          <div className="absolute bottom-10 left-0 w-80 h-80 rounded-full bg-white/5 blur-3xl" />
-        </div>
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 relative overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, #0f0f1a 0%, #13131f 100%)' }}
+      >
+        {/* Grid pattern overlay */}
+        <div className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(99,102,241,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.15) 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
+        {/* Glow orbs */}
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full blur-3xl opacity-20"
+          style={{ background: '#6366f1' }} />
+        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 rounded-full blur-3xl opacity-15"
+          style={{ background: '#06b6d4' }} />
 
+        {/* Logo */}
         <div className="relative flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
-            <span className="text-xl">🎉</span>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: 'linear-gradient(135deg, #6366f1, #06b6d4)' }}
+          >
+            <span className="text-white font-bold text-lg">E</span>
           </div>
-          <span className="text-white text-xl font-bold">EventManager</span>
+          <span className="text-white text-xl font-bold" style={{ fontFamily: 'Hanken Grotesk' }}>
+            EventManager
+          </span>
         </div>
 
+        {/* Center content */}
         <div className="relative space-y-8">
           <div>
-            <h1 className="text-4xl font-bold text-white leading-tight">
-              Join thousands of event professionals
+            <h1 className="text-4xl font-bold leading-tight mb-4" style={{ fontFamily: 'Hanken Grotesk' }}>
+              <span className="text-white">Join thousands of</span>{' '}
+              <span style={{ background: 'linear-gradient(135deg, #6366f1, #06b6d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                event professionals
+              </span>
             </h1>
-            <p className="text-violet-200 text-lg mt-3 leading-relaxed">
+            <p className="text-slate-400 text-lg leading-relaxed">
               Whether you're planning your dream event or growing your service business — we've got you covered.
             </p>
           </div>
@@ -85,68 +92,75 @@ const Register = () => {
               ['⭐', 'Real reviews from real customers'],
             ].map(([icon, text]) => (
               <div key={text} className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                  style={{ background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.2)' }}
+                >
                   <span className="text-sm">{icon}</span>
                 </div>
-                <span className="text-violet-100 text-sm">{text}</span>
+                <span className="text-slate-400 text-sm">{text}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative text-violet-300 text-sm">
-          Already trusted by 500+ vendors and 2,000+ customers
-        </div>
+        <div className="relative text-slate-600 text-xs">© 2025 EventManager. All rights reserved.</div>
       </div>
 
       {/* Right Panel */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-12 bg-slate-50 overflow-y-auto">
+      <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-12 overflow-y-auto">
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center">
-              <span className="text-white text-sm">🎉</span>
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ background: 'linear-gradient(135deg, #6366f1, #06b6d4)' }}
+            >
+              <span className="text-white text-sm font-bold">E</span>
             </div>
-            <span className="text-lg font-bold text-slate-800">EventManager</span>
+            <span className="text-lg font-bold text-white">EventManager</span>
           </div>
 
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-slate-800">Create your account</h2>
-            <p className="text-slate-500 mt-1.5">Get started for free today</p>
+            <h2 className="text-3xl font-bold text-white mb-2" style={{ fontFamily: 'Hanken Grotesk' }}>
+              Create your account
+            </h2>
+            <p className="text-slate-400">Get started for free today</p>
           </div>
 
           {error && (
-            <div className="flex items-center gap-2.5 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-6 text-sm">
-              <span>⚠️</span>
-              <span>{error}</span>
+            <div className="flex items-center gap-2.5 rounded-xl px-4 py-3 mb-6 text-sm border"
+              style={{ background: 'rgba(239,68,68,0.1)', borderColor: 'rgba(239,68,68,0.2)', color: '#f87171' }}
+            >
+              ⚠️ {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Role Selection — FIRST and prominent */}
+            {/* Role Selection */}
             <div className="space-y-2">
-              <label className="block text-sm font-semibold text-slate-700">I want to join as</label>
+              <label className="block text-sm font-medium text-slate-300">I want to join as</label>
               <div className="grid grid-cols-2 gap-3">
                 {roles.map(({ value, icon, title, desc }) => (
                   <button
                     key={value}
                     type="button"
                     onClick={() => setFormData({ ...formData, role: value })}
-                    className={`relative border-2 rounded-xl p-4 text-left transition-all ${
-                      formData.role === value
-                        ? 'border-indigo-500 bg-indigo-50 shadow-sm shadow-indigo-100'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
-                    }`}
+                    className="relative rounded-xl p-4 text-left transition-all"
+                    style={formData.role === value
+                      ? { background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.4)' }
+                      : { background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }
+                    }
                   >
                     {formData.role === value && (
-                      <div className="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-indigo-500 flex items-center justify-center">
+                      <div className="absolute top-2.5 right-2.5 w-4 h-4 rounded-full flex items-center justify-center"
+                        style={{ background: '#6366f1' }}
+                      >
                         <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       </div>
                     )}
                     <div className="text-2xl mb-1.5">{icon}</div>
-                    <div className={`text-sm font-semibold ${formData.role === value ? 'text-indigo-700' : 'text-slate-700'}`}>
+                    <div className="text-sm font-semibold" style={{ color: formData.role === value ? '#a5b4fc' : '#cbd5e1' }}>
                       {title}
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">{desc}</div>
@@ -156,7 +170,7 @@ const Register = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-slate-700">Full Name</label>
+              <label className="block text-sm font-medium text-slate-300">Full Name</label>
               <input
                 type="text"
                 name="name"
@@ -164,12 +178,12 @@ const Register = () => {
                 onChange={handleChange}
                 required
                 placeholder="John Doe"
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
+                className="input-dark"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-slate-700">Email address</label>
+              <label className="block text-sm font-medium text-slate-300">Email address</label>
               <input
                 type="email"
                 name="email"
@@ -177,13 +191,13 @@ const Register = () => {
                 onChange={handleChange}
                 required
                 placeholder="you@example.com"
-                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
+                className="input-dark"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-slate-700">Password</label>
+                <label className="block text-sm font-medium text-slate-300">Password</label>
                 <input
                   type="password"
                   name="password"
@@ -191,11 +205,11 @@ const Register = () => {
                   onChange={handleChange}
                   required
                   placeholder="••••••••"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
+                  className="input-dark"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-sm font-semibold text-slate-700">Confirm</label>
+                <label className="block text-sm font-medium text-slate-300">Confirm</label>
                 <input
                   type="password"
                   name="confirmPassword"
@@ -203,7 +217,7 @@ const Register = () => {
                   onChange={handleChange}
                   required
                   placeholder="••••••••"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
+                  className="input-dark"
                 />
               </div>
             </div>
@@ -211,7 +225,7 @@ const Register = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-3 rounded-xl font-semibold hover:from-indigo-700 hover:to-violet-700 transition-all shadow-md hover:shadow-indigo-200 hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
+              className="btn-primary w-full py-3 mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -227,7 +241,7 @@ const Register = () => {
 
           <p className="text-center text-sm text-slate-500 mt-6">
             Already have an account?{' '}
-            <Link to="/login" className="text-indigo-600 font-semibold hover:underline">
+            <Link to="/login" className="text-indigo-400 font-semibold hover:text-indigo-300 transition-colors">
               Sign in
             </Link>
           </p>

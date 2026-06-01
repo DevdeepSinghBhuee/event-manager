@@ -11,20 +11,6 @@ export const NotificationProvider = ({ children }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   const socketRef = useRef(null);
 
-  // Fetch notifications when user logs in
-  useEffect(() => {
-    if (user) {
-      fetchNotifications();
-      connectSocket();
-    } else {
-      setNotifications([]);
-      setUnreadCount(0);
-      disconnectSocket();
-    }
-
-    return () => disconnectSocket();
-  }, [user]);
-
   const fetchNotifications = async () => {
     try {
       const data = await getMyNotifications();
@@ -36,7 +22,7 @@ export const NotificationProvider = ({ children }) => {
   };
 
   const connectSocket = () => {
-    if (socketRef.current) return; // already connected
+    if (socketRef.current) return;
 
     const socket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000', {
       transports: ['websocket'],
@@ -44,11 +30,9 @@ export const NotificationProvider = ({ children }) => {
 
     socket.on('connect', () => {
       console.log('🔌 Socket connected');
-      // Join private room using user ID
       socket.emit('join', user.id);
     });
 
-    // Listen for real-time notifications
     socket.on('notification', (notification) => {
       setNotifications((prev) => [notification, ...prev]);
       setUnreadCount((prev) => prev + 1);
@@ -67,6 +51,25 @@ export const NotificationProvider = ({ children }) => {
       socketRef.current = null;
     }
   };
+
+  useEffect(() => {
+    if (!user) {
+      disconnectSocket();
+      return;
+    }
+    const init = async () => {
+      try {
+        const data = await getMyNotifications();
+        setNotifications(data.notifications || []);
+        setUnreadCount(data.unread_count || 0);
+      } catch (err) {
+        console.error('Failed to fetch notifications:', err);
+      }
+    };
+    init();
+    connectSocket();
+    return () => disconnectSocket();
+  }, [user]);
 
   const handleMarkAsRead = async (id) => {
     try {
