@@ -20,10 +20,6 @@ const BookingForm = () => {
   const [fetchLoading, setFetchLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     try {
       const [serviceData, eventsData] = await Promise.all([
@@ -38,6 +34,10 @@ const BookingForm = () => {
       setFetchLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -65,55 +65,61 @@ const BookingForm = () => {
 
   if (fetchLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="animate-pulse text-slate-400">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#0a0a0f' }}>
+        <div className="animate-pulse text-slate-500">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12 px-4">
+    <div className="min-h-screen py-12 px-4" style={{ background: '#0a0a0f' }}>
       <div className="max-w-xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 text-sm font-medium transition mb-4"
+            className="flex items-center gap-2 text-slate-500 hover:text-indigo-400 text-sm font-medium transition mb-4"
           >
             ← Go Back
           </button>
-          <h1 className="text-3xl font-bold text-slate-800">Book Service</h1>
+          <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Hanken Grotesk' }}>Book Service</h1>
           <p className="text-slate-500 mt-1.5">Complete your booking details below</p>
         </div>
 
         {/* Service Summary Card */}
         {service && (
-          <div className="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 mb-6 text-white">
+          <div className="rounded-2xl p-6 mb-6 text-white"
+            style={{ background: 'linear-gradient(135deg, #312e81 0%, #1e1b4b 100%)', border: '1px solid rgba(99,102,241,0.3)' }}
+          >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-indigo-200 text-sm font-medium mb-1">Booking for</p>
+                <p className="text-indigo-300 text-sm font-medium mb-1">Booking for</p>
                 <h2 className="text-xl font-bold">{service.title}</h2>
                 {service.category && (
-                  <span className="inline-block mt-2 bg-white/20 text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
+                  <span className="inline-block mt-2 text-xs font-semibold px-2.5 py-1 rounded-full capitalize"
+                    style={{ background: 'rgba(255,255,255,0.15)', color: 'white' }}
+                  >
                     {service.category}
                   </span>
                 )}
               </div>
               <div className="text-right">
-                <p className="text-indigo-200 text-sm">Price</p>
+                <p className="text-indigo-300 text-sm">Price</p>
                 <p className="text-2xl font-bold">₹{Number(service.price).toLocaleString()}</p>
               </div>
             </div>
             {service.description && (
-              <p className="text-indigo-200 text-sm mt-3 leading-relaxed">{service.description}</p>
+              <p className="text-indigo-300 text-sm mt-3 leading-relaxed">{service.description}</p>
             )}
           </div>
         )}
 
         {/* Form */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+        <div className="card-dark p-8">
           {error && (
-            <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-6 text-sm">
+            <div className="flex items-center gap-2 rounded-xl px-4 py-3 mb-6 text-sm"
+              style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', color: '#f87171' }}
+            >
               ⚠️ {error}
             </div>
           )}
@@ -121,16 +127,18 @@ const BookingForm = () => {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Event Selection */}
             <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-slate-700">
+              <label className="block text-sm font-medium text-slate-300">
                 Select Event
               </label>
               {events.length === 0 ? (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-700">
+                <div className="rounded-xl px-4 py-3 text-sm"
+                  style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.2)', color: '#fbbf24' }}
+                >
                   ⚠️ You have no events yet.{' '}
                   <button
                     type="button"
                     onClick={() => navigate('/events/new')}
-                    className="font-semibold underline hover:text-amber-800"
+                    className="font-semibold underline"
                   >
                     Create one first
                   </button>
@@ -140,7 +148,7 @@ const BookingForm = () => {
                   value={formData.event_id}
                   onChange={(e) => setFormData({ ...formData, event_id: e.target.value })}
                   required
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="input-dark"
                 >
                   <option value="">Choose an event...</option>
                   {events.map((event) => (
@@ -154,7 +162,7 @@ const BookingForm = () => {
 
             {/* Booking Date */}
             <div className="space-y-1.5">
-              <label className="block text-sm font-semibold text-slate-700">
+              <label className="block text-sm font-medium text-slate-300">
                 Booking Date
               </label>
               <input
@@ -163,23 +171,23 @@ const BookingForm = () => {
                 onChange={(e) => setFormData({ ...formData, booked_date: e.target.value })}
                 required
                 min={new Date().toISOString().split('T')[0]}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                className="input-dark"
               />
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 The date you want this vendor to provide the service
               </p>
             </div>
 
             {/* Price Summary */}
             {service && (
-              <div className="bg-slate-50 rounded-xl p-4 space-y-2">
-                <div className="flex justify-between text-sm text-slate-600">
+              <div className="rounded-xl p-4 space-y-2" style={{ background: '#1a1a24' }}>
+                <div className="flex justify-between text-sm text-slate-400">
                   <span>Service Price</span>
                   <span>₹{Number(service.price).toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-sm font-bold text-slate-800 pt-2 border-t border-slate-200">
-                  <span>Total Amount</span>
-                  <span className="text-indigo-600">₹{Number(service.price).toLocaleString()}</span>
+                <div className="flex justify-between text-sm font-bold pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                  <span className="text-slate-300">Total Amount</span>
+                  <span style={{ color: '#6366f1' }}>₹{Number(service.price).toLocaleString()}</span>
                 </div>
               </div>
             )}
@@ -188,14 +196,15 @@ const BookingForm = () => {
               <button
                 type="submit"
                 disabled={loading || events.length === 0}
-                className="flex-1 bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-3 rounded-xl font-semibold hover:from-indigo-700 hover:to-violet-700 transition shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                className="btn-primary flex-1 py-3 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? 'Creating Booking...' : 'Confirm Booking'}
               </button>
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="bg-slate-100 text-slate-700 px-6 py-3 rounded-xl font-semibold hover:bg-slate-200 transition"
+                className="px-6 py-3 rounded-xl font-semibold transition text-sm"
+                style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', color: '#94a3b8' }}
               >
                 Cancel
               </button>

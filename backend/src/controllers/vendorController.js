@@ -23,12 +23,7 @@ exports.updateProfile = async (req, res) => {
         });
     } catch (error) {
       console.error('Vendor Profile Error:', error);
-      // TEMPORARY: Send the real error to Postman for debugging
-      res.status(500).json({ 
-        message: 'Server error updating profile',
-        error: error.message, 
-        detail: error.detail 
-     });
+      res.status(500).json({ message: 'Server error updating profile' });
     }
 };
 

@@ -3,14 +3,15 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getBookingById, cancelBooking, updateBookingStatus } from '../api/bookingApi';
 import { useAuth } from '../context/AuthContext';
 import ReviewForm from '../components/ReviewForm';
-import StarRating from '../components/StarRating';
 
-const statusConfig = {
-  pending: { label: 'Pending', color: 'bg-amber-100 text-amber-700' },
-  confirmed: { label: 'Confirmed', color: 'bg-blue-100 text-blue-700' },
-  completed: { label: 'Completed', color: 'bg-emerald-100 text-emerald-700' },
-  cancelled: { label: 'Cancelled', color: 'bg-red-100 text-red-600' },
+const statusStyles = {
+  pending: { background: 'rgba(245,158,11,0.15)', color: '#fbbf24', border: '1px solid rgba(245,158,11,0.2)' },
+  confirmed: { background: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.2)' },
+  completed: { background: 'rgba(16,185,129,0.15)', color: '#34d399', border: '1px solid rgba(16,185,129,0.2)' },
+  cancelled: { background: 'rgba(239,68,68,0.15)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' },
 };
+
+const statusLabels = { pending: 'Pending', confirmed: 'Confirmed', completed: 'Completed', cancelled: 'Cancelled' };
 
 const timeline = [
   { key: 'pending', label: 'Booking Requested', desc: 'Customer submitted a booking request' },
@@ -29,20 +30,18 @@ const BookingDetail = () => {
   const [hasReviewed, setHasReviewed] = useState(false);
 
   useEffect(() => {
-    fetchBooking();
+    const init = async () => {
+      try {
+        const data = await getBookingById(id);
+        setBooking(data.booking);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    init();
   }, [id]);
-
-  const fetchBooking = async () => {
-    try {
-      setLoading(true);
-      const data = await getBookingById(id);
-      setBooking(data.booking);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleCancel = async () => {
     if (!window.confirm('Are you sure you want to cancel this booking?')) return;
@@ -76,55 +75,56 @@ const BookingDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="animate-pulse text-slate-400">Loading booking...</div>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#0a0a0f' }}>
+        <div className="animate-pulse text-slate-500">Loading booking...</div>
       </div>
     );
   }
 
   if (!booking) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#0a0a0f' }}>
         <div className="text-center">
           <div className="text-5xl mb-4">😕</div>
-          <h2 className="text-xl font-semibold text-slate-700">Booking not found</h2>
-          <button onClick={() => navigate(-1)} className="mt-4 text-indigo-600 font-medium hover:underline">Go Back</button>
+          <h2 className="text-xl font-semibold text-white">Booking not found</h2>
+          <button onClick={() => navigate(-1)} className="mt-4 text-indigo-400 font-medium hover:text-indigo-300 transition">Go Back</button>
         </div>
       </div>
     );
   }
 
-  const status = statusConfig[booking.status] || statusConfig.pending;
+  const statusStyle = statusStyles[booking.status] || statusStyles.pending;
+  const statusLabel = statusLabels[booking.status] || 'Pending';
   const currentStep = getTimelineStep(booking.status);
   const isCustomer = user?.id === booking.customer_id;
   const isVendor = user?.id === booking.vendor_id;
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4">
+    <div className="min-h-screen py-10 px-4" style={{ background: '#0a0a0f' }}>
       <div className="max-w-3xl mx-auto space-y-6">
 
         {/* Back */}
         <button
           onClick={() => navigate(isCustomer ? '/bookings' : '/vendor/bookings')}
-          className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 text-sm font-medium transition"
+          className="flex items-center gap-2 text-slate-500 hover:text-indigo-400 text-sm font-medium transition"
         >
           ← Back to Bookings
         </button>
 
         {/* Header Card */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-          <div className="h-2 bg-gradient-to-r from-indigo-500 to-violet-600" />
+        <div className="card-dark overflow-hidden">
+          <div className="h-1" style={{ background: 'linear-gradient(90deg, #6366f1, #06b6d4)' }} />
           <div className="p-8">
             <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
               <div>
-                <h1 className="text-2xl font-bold text-slate-800">{booking.service_title}</h1>
+                <h1 className="text-2xl font-bold text-white" style={{ fontFamily: 'Hanken Grotesk' }}>{booking.service_title}</h1>
                 <p className="text-slate-500 text-sm mt-1">{booking.service_category}</p>
               </div>
               <div className="flex items-center gap-3">
-                <span className={`text-sm font-semibold px-3 py-1.5 rounded-full ${status.color}`}>
-                  {status.label}
+                <span className="text-sm font-semibold px-3 py-1.5 rounded-full" style={statusStyle}>
+                  {statusLabel}
                 </span>
-                <div className="text-2xl font-bold text-indigo-600">
+                <div className="text-2xl font-bold" style={{ color: '#6366f1' }}>
                   ₹{Number(booking.service_price).toLocaleString()}
                 </div>
               </div>
@@ -140,9 +140,9 @@ const BookingDetail = () => {
                 ['👤 Customer', booking.customer_name],
                 ['🏪 Vendor', booking.vendor_name],
               ].map(([label, value]) => (
-                <div key={label} className="bg-slate-50 rounded-xl p-4">
-                  <div className="text-xs text-slate-400 font-medium mb-1">{label}</div>
-                  <div className="text-slate-800 font-semibold text-sm">{value}</div>
+                <div key={label} className="rounded-xl p-4" style={{ background: '#1a1a24' }}>
+                  <div className="text-xs text-slate-500 font-medium mb-1">{label}</div>
+                  <div className="text-white font-semibold text-sm">{value}</div>
                 </div>
               ))}
             </div>
@@ -151,8 +151,8 @@ const BookingDetail = () => {
 
         {/* Status Timeline */}
         {booking.status !== 'cancelled' && (
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8">
-            <h2 className="text-lg font-bold text-slate-800 mb-6">Booking Timeline</h2>
+          <div className="card-dark p-8">
+            <h2 className="text-lg font-bold text-white mb-6" style={{ fontFamily: 'Hanken Grotesk' }}>Booking Timeline</h2>
             <div className="space-y-0">
               {timeline.map((step, index) => {
                 const isDone = currentStep >= index;
@@ -160,27 +160,38 @@ const BookingDetail = () => {
                 return (
                   <div key={step.key} className="flex gap-4">
                     <div className="flex flex-col items-center">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
-                        isDone
-                          ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
-                          : 'bg-slate-100 text-slate-400'
-                      }`}>
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all"
+                        style={isDone
+                          ? { background: '#6366f1', boxShadow: '0 0 12px rgba(99,102,241,0.4)' }
+                          : { background: '#1a1a24', border: '1px solid rgba(255,255,255,0.08)' }
+                        }
+                      >
                         {isDone ? (
-                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         ) : (
-                          <span className="text-xs font-bold">{index + 1}</span>
+                          <span className="text-xs font-bold text-slate-500">{index + 1}</span>
                         )}
                       </div>
                       {index < timeline.length - 1 && (
-                        <div className={`w-0.5 h-10 mt-1 ${isDone && currentStep > index ? 'bg-indigo-300' : 'bg-slate-200'}`} />
+                        <div className="w-0.5 h-10 mt-1"
+                          style={{ background: isDone && currentStep > index ? 'rgba(99,102,241,0.4)' : 'rgba(255,255,255,0.06)' }}
+                        />
                       )}
                     </div>
                     <div className="pb-8">
-                      <div className={`font-semibold text-sm ${isCurrent ? 'text-indigo-600' : isDone ? 'text-slate-800' : 'text-slate-400'}`}>
+                      <div className="font-semibold text-sm flex items-center gap-2"
+                        style={{ color: isCurrent ? '#a5b4fc' : isDone ? '#f1f5f9' : '#475569' }}
+                      >
                         {step.label}
-                        {isCurrent && <span className="ml-2 text-xs bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full">Current</span>}
+                        {isCurrent && (
+                          <span className="text-xs px-2 py-0.5 rounded-full"
+                            style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.2)' }}
+                          >
+                            Current
+                          </span>
+                        )}
                       </div>
                       <div className="text-slate-500 text-xs mt-0.5">{step.desc}</div>
                     </div>
@@ -193,22 +204,25 @@ const BookingDetail = () => {
 
         {/* Cancelled State */}
         {booking.status === 'cancelled' && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center">
+          <div className="rounded-2xl p-6 text-center"
+            style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)' }}
+          >
             <div className="text-4xl mb-2">❌</div>
-            <h3 className="font-bold text-red-700">This booking has been cancelled</h3>
+            <h3 className="font-bold" style={{ color: '#f87171' }}>This booking has been cancelled</h3>
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
-          <h2 className="text-lg font-bold text-slate-800 mb-4">Actions</h2>
+        <div className="card-dark p-6">
+          <h2 className="text-lg font-bold text-white mb-4" style={{ fontFamily: 'Hanken Grotesk' }}>Actions</h2>
           <div className="flex flex-wrap gap-3">
             {/* Customer actions */}
             {isCustomer && ['pending', 'confirmed'].includes(booking.status) && (
               <button
                 onClick={handleCancel}
                 disabled={updating}
-                className="bg-red-50 text-red-600 border border-red-200 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-red-100 transition disabled:opacity-60"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition disabled:opacity-60"
+                style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}
               >
                 {updating ? 'Cancelling...' : '✕ Cancel Booking'}
               </button>
@@ -220,14 +234,16 @@ const BookingDetail = () => {
                 <button
                   onClick={() => handleStatus('cancelled')}
                   disabled={updating}
-                  className="bg-red-50 text-red-600 border border-red-200 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-red-100 transition disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl text-sm font-semibold transition disabled:opacity-60"
+                  style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}
                 >
                   ✕ Decline
                 </button>
                 <button
                   onClick={() => handleStatus('confirmed')}
                   disabled={updating}
-                  className="bg-emerald-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 transition disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl text-sm font-semibold transition disabled:opacity-60"
+                  style={{ background: 'rgba(16,185,129,0.15)', color: '#34d399', border: '1px solid rgba(16,185,129,0.3)' }}
                 >
                   {updating ? '...' : '✓ Confirm Booking'}
                 </button>
@@ -237,7 +253,8 @@ const BookingDetail = () => {
               <button
                 onClick={() => handleStatus('completed')}
                 disabled={updating}
-                className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-700 transition disabled:opacity-60"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition disabled:opacity-60"
+                style={{ background: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.3)' }}
               >
                 {updating ? '...' : '✓ Mark as Completed'}
               </button>
@@ -247,14 +264,14 @@ const BookingDetail = () => {
             {isCustomer && booking.status === 'confirmed' && (
               <button
                 onClick={() => navigate(`/payments/new?bookingId=${booking.id}`)}
-                className="bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:from-indigo-700 hover:to-violet-700 transition shadow-sm"
+                className="btn-primary px-5 py-2.5 text-sm"
               >
                 💳 Make Payment
               </button>
             )}
 
             {booking.status === 'cancelled' || (!isCustomer && !isVendor) ? (
-              <p className="text-slate-400 text-sm">No actions available</p>
+              <p className="text-slate-500 text-sm">No actions available</p>
             ) : null}
           </div>
         </div>
@@ -270,13 +287,15 @@ const BookingDetail = () => {
 
         {/* Review submitted confirmation */}
         {isCustomer && hasReviewed && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center">
+          <div className="rounded-2xl p-6 text-center"
+            style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}
+          >
             <div className="text-4xl mb-2">🎉</div>
-            <h3 className="font-bold text-emerald-700">Review Submitted!</h3>
-            <p className="text-emerald-600 text-sm mt-1">Thank you for your feedback</p>
+            <h3 className="font-bold" style={{ color: '#34d399' }}>Review Submitted!</h3>
+            <p className="text-sm mt-1" style={{ color: '#6ee7b7' }}>Thank you for your feedback</p>
             <button
               onClick={() => navigate('/reviews/my')}
-              className="mt-3 text-indigo-600 text-sm font-medium hover:underline"
+              className="mt-3 text-indigo-400 text-sm font-medium hover:text-indigo-300 transition"
             >
               View My Reviews →
             </button>
